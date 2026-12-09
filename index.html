@@ -1,348 +1,247 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>The One Piece Slander Terminal</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      max-width: 820px;
-      margin: 40px auto;
-      padding: 0 20px;
-      background-color: #0b0c10;
-      color: #f3f4f6;
-      line-height: 1.6;
-    }
-    header {
-      border-bottom: 2px solid #dc2626;
-      padding-bottom: 20px;
-      margin-bottom: 28px;
-    }
-    .header-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 10px;
-      gap: 10px;
-    }
-    .tag {
-      display: inline-block;
-      background: #dc2626;
-      color: #fff;
-      font-size: 0.75rem;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      padding: 4px 10px;
-      border-radius: 4px;
-      text-transform: uppercase;
-    }
-    .lang-btn {
-      background: #1f232e;
-      color: #f3f4f6;
-      border: 1px solid #374151;
-      padding: 6px 12px;
-      font-size: 0.85rem;
-      font-weight: 700;
-      border-radius: 6px;
-      cursor: pointer;
-    }
-    .lang-btn:hover {
-      background: #2b303e;
-    }
-    h1 {
-      margin: 0 0 8px 0;
-      font-size: 2.2rem;
-      letter-spacing: -0.02em;
-    }
-    .subtitle {
-      color: #9ca3af;
-      margin: 0;
-      font-size: 1.05rem;
-    }
-    .card {
-      background: #14161d;
-      border: 1px solid #262a36;
-      border-radius: 12px;
-      padding: 22px;
-      margin-bottom: 22px;
-    }
-    h2 {
-      margin: 0 0 12px 0;
-      font-size: 1.35rem;
-      color: #fca5a5;
-    }
-    .slander-box {
-      background: #1d1215;
-      border-left: 4px solid #ef4444;
-      padding: 16px;
-      border-radius: 6px;
-      font-size: 1.1rem;
-      font-weight: 500;
-      margin-bottom: 14px;
-    }
-    button.primary {
-      background: #dc2626;
-      color: #fff;
-      border: none;
-      padding: 10px 18px;
-      font-size: 0.95rem;
-      font-weight: 700;
-      border-radius: 8px;
-      cursor: pointer;
-    }
-    button.primary:hover { background: #b91c1c; }
-    .calc-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      align-items: center;
-      margin-bottom: 14px;
-    }
-    input[type="number"] {
-      padding: 10px 12px;
-      border-radius: 8px;
-      border: 1px solid #2f3545;
-      background: #0b0c10;
-      color: #fff;
-      font-size: 1rem;
-      width: 140px;
-    }
-    .stat-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 12px;
-      margin-top: 14px;
-    }
-    .stat {
-      background: #0b0c10;
-      border: 1px solid #262a36;
-      padding: 14px;
-      border-radius: 8px;
-    }
-    .stat-num {
-      font-size: 1.5rem;
-      font-weight: 800;
-      color: #ef4444;
-    }
-    .stat-label {
-      font-size: 0.85rem;
-      color: #9ca3af;
-    }
-    ul {
-      margin: 0;
-      padding-left: 20px;
-    }
-    li {
-      margin-bottom: 10px;
-    }
-    strong { color: #f87171; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gabriel Enterprise | Markets &amp; Trading News</title>
+<style>
+:root{--bg:#f4f6fb;--sb:#fff;--card:#fff;--bd:#dde3ee;--tx:#0f172a;--mu:#64748b;--sub:#334155;--ac:#0369a1;--acbg:#e0f2fe;--btn:#0369a1;--inp:#fff;--up:#15803d;--dn:#b91c1c;--pill:#eef2f7;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#090d16;--sb:#0d1322;--card:#111827;--bd:#1e293b;--tx:#f1f5f9;--mu:#94a3b8;--sub:#cbd5e1;--ac:#38bdf8;--acbg:#0f2942;--btn:#0284c7;--inp:#090d16;--up:#4ade80;--dn:#f87171;--pill:#1e293b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#090d16;--sb:#0d1322;--card:#111827;--bd:#1e293b;--tx:#f1f5f9;--mu:#94a3b8;--sub:#cbd5e1;--ac:#38bdf8;--acbg:#0f2942;--btn:#0284c7;--inp:#090d16;--up:#4ade80;--dn:#f87171;--pill:#1e293b;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--tx);line-height:1.55;transition:background-color .2s,color .2s}
+.app{display:flex;min-height:100vh}
+.sb{width:264px;background:var(--sb);border-right:1px solid var(--bd);padding:22px 14px;display:flex;flex-direction:column;justify-content:space-between;position:sticky;top:0;height:100vh;overflow-y:auto;flex-shrink:0}
+.brand{display:flex;gap:10px;align-items:center;padding:0 8px;margin-bottom:22px}
+.logo{width:38px;height:38px;border-radius:10px;background:var(--btn);color:#fff;font-weight:800;display:grid;place-items:center}
+.brand h2{margin:0;font-size:1.1rem;line-height:1.2}
+.brand p{margin:0;font-size:.74rem;color:var(--mu)}
+.lbl{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--mu);padding:0 10px;margin:14px 0 8px}
+.nav{display:flex;flex-direction:column;gap:5px}
+.nb{width:100%;text-align:left;background:transparent;border:1px solid transparent;color:var(--sub);padding:10px 12px;border-radius:8px;font:inherit;font-size:.92rem;font-weight:600;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.nb:hover{background:var(--pill)}
+.nb.on{background:var(--acbg);border-color:var(--ac);color:var(--ac)}
+.cnt{font-size:.74rem;background:var(--pill);color:var(--mu);padding:1px 7px;border-radius:999px}
+.nb.on .cnt{background:var(--btn);color:#fff}
+.fx{width:30px;height:30px;flex-shrink:0}
+.fx.s{width:26px;height:26px}
+.fx.l{width:64px;height:64px}
+.foot{padding-top:14px;border-top:1px solid var(--bd);display:flex;flex-direction:column;gap:8px}
+.gb{width:100%;background:var(--pill);color:var(--tx);border:1px solid var(--bd);padding:9px 12px;border-radius:8px;font:inherit;font-weight:700;cursor:pointer}
+.gb:hover{border-color:var(--ac)}
+.main{flex:1;min-width:0;padding:26px 30px;max-width:1080px}
+.bar{display:none;justify-content:space-between;align-items:center;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--bd)}
+.tick{display:grid;grid-template-columns:repeat(auto-fit,minmax(158px,1fr));gap:12px;margin-bottom:22px}
+.tc{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:12px 14px}
+.tn{font-size:.76rem;color:var(--mu);font-weight:600}
+.tv{font-size:1.12rem;font-weight:800}
+.up{color:var(--up)}.down{color:var(--dn)}.neutral{color:var(--ac)}
+.ts{font-size:.74rem;color:var(--mu)}
+.sh{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:16px}
+h1{margin:0;font-size:1.6rem}
+input,textarea{background:var(--inp);border:1px solid var(--bd);color:var(--tx);padding:10px 12px;border-radius:8px;font:inherit;font-size:.92rem}
+input:focus,textarea:focus{outline:2px solid var(--ac);outline-offset:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px;margin-bottom:26px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:18px;display:flex;flex-direction:column;justify-content:space-between;gap:12px}
+.meta{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-size:.75rem}
+.pill{background:var(--pill);color:var(--ac);padding:3px 8px;border-radius:4px;font-weight:700}
+.mu{color:var(--mu)}
+.card h3{margin:0 0 8px;font-size:1.06rem}
+.card p{margin:0;font-size:.9rem;color:var(--sub)}
+.take{background:var(--bg);border-left:3px solid var(--btn);padding:9px 11px;border-radius:6px;font-size:.84rem;color:var(--ac)}
+.panel{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:20px;margin-bottom:22px}
+.panel h2{margin:0 0 10px;font-size:1.15rem;color:var(--ac)}
+.gl{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.term{background:var(--bg);border:1px solid var(--bd);padding:12px;border-radius:8px}
+.term b{display:block;margin-bottom:4px}
+.term span{font-size:.86rem;color:var(--mu)}
+.nr{display:flex;flex-direction:column;gap:10px;margin-bottom:14px}
+.pr{background:var(--btn);color:#fff;border:0;padding:10px 16px;border-radius:8px;font:inherit;font-weight:700;cursor:pointer;align-self:flex-start}
+.pr:hover{filter:brightness(1.1)}
+.note{background:var(--bg);border:1px solid var(--bd);padding:12px;border-radius:8px;margin-bottom:8px}
+.nh{font-size:.78rem;color:var(--mu);margin-bottom:4px}
+.fh{display:flex;gap:14px;align-items:center;margin-bottom:14px}
+.fh p{margin:2px 0 0;color:var(--mu);font-size:.9rem}
+.chat{display:flex;flex-direction:column;gap:10px;height:min(52vh,460px);overflow-y:auto;padding:4px;margin-bottom:12px}
+.msg{max-width:86%;padding:10px 13px;border-radius:12px;font-size:.92rem}
+.me{align-self:flex-end;background:var(--btn);color:#fff}
+.bot{align-self:flex-start;background:var(--pill);display:flex;gap:8px;align-items:flex-start}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.chip{background:var(--acbg);color:var(--ac);border:1px solid var(--ac);border-radius:999px;padding:5px 12px;font:inherit;font-size:.82rem;font-weight:600;cursor:pointer}
+.ir{display:flex;gap:8px}
+.ir input{flex:1;min-width:0}
+.fn{font-size:.76rem;color:var(--mu);margin:8px 0 0}
+.hid{display:none}
+@media (max-width:768px){
+.app{flex-direction:column}
+.sb{position:fixed;left:-290px;top:0;bottom:0;height:auto;z-index:100;transition:left .25s ease;padding-top:calc(22px + env(safe-area-inset-top,0px))}
+.sb.open{left:0}
+.bar{display:flex}
+.main{padding:16px}
+}
+</style>
 </head>
 <body>
-
-  <header>
-    <div class="header-top">
-      <span class="tag" id="ui-tag">Official Hater Archive</span>
-      <button class="lang-btn" id="lang-toggle">Español 🇪🇸</button>
-    </div>
-    <h1 id="ui-title">The One Piece Slander Terminal</h1>
-    <p class="subtitle" id="ui-subtitle">"Trust me bro, it gets good around episode 640 once they finish running up the stairs."</p>
-  </header>
-
-  <section class="card">
-    <h2 id="ui-sec1-title">1. Live Slander Generator</h2>
-    <div class="slander-box" id="slander-display"></div>
-    <button class="primary" id="next-slander">Generate More Slander</button>
-  </section>
-
-  <section class="card">
-    <h2 id="ui-sec2-title">2. Time Wasted Calculator</h2>
-    <p id="ui-calc-desc">Enter how many episodes you endured to see what you actually watched:</p>
-    <div class="calc-row">
-      <input type="number" id="ep-input" value="1100" min="1" max="2000" />
-      <button class="primary" id="calc-btn">Calculate Damage</button>
-    </div>
-    <div class="stat-grid">
-      <div class="stat">
-        <div class="stat-num" id="hours-wasted">440 hrs</div>
-        <div class="stat-label" id="ui-stat1">Total Hours Lost</div>
-      </div>
-      <div class="stat">
-        <div class="stat-num" id="recap-hours">132 hrs</div>
-        <div class="stat-label" id="ui-stat2">Intros, Recaps & Title Cards</div>
-      </div>
-      <div class="stat">
-        <div class="stat-num" id="stare-hours">176 hrs</div>
-        <div class="stat-label" id="ui-stat3">Characters Staring & Sweating</div>
-      </div>
-      <div class="stat">
-        <div class="stat-num" id="actual-plot">44 hrs</div>
-        <div class="stat-label" id="ui-stat4">Actual Plot Progression</div>
-      </div>
-    </div>
-  </section>
-
-  <section class="card">
-    <h2 id="ui-sec3-title">3. The Indictment (Core Crimes)</h2>
-    <ul id="crimes-list"></ul>
-  </section>
-
-  <script>
-    const content = {
-      en: {
-        toggleBtn: "Español 🇪🇸",
-        tag: "Official Hater Archive",
-        title: "The One Piece Slander Terminal",
-        subtitle: "\"Trust me bro, it gets good around episode 640 once they finish running up the stairs.\"",
-        sec1Title: "1. Live Slander Generator",
-        nextBtn: "Generate More Slander",
-        sec2Title: "2. Time Wasted Calculator",
-        calcDesc: "Enter how many episodes you endured to see what you actually watched:",
-        calcBtn: "Calculate Damage",
-        stat1: "Total Hours Lost",
-        stat2: "Intros, Recaps & Title Cards",
-        stat3: "Characters Staring & Sweating",
-        stat4: "Actual Plot Progression",
-        sec3Title: "3. The Indictment (Core Crimes)",
-        slanders: [
-          "Toei Animation adapted half a manga chapter into 24 minutes by showing 14 reaction shots of background villagers gasping and 6 minutes of Rebecca's flashback for the 48th time.",
-          "One Piece fans will look you dead in the eye and say 'skipping Skypiea is a crime' when literally nothing happens until the final bell rings 40 episodes later.",
-          "Every post-timeskip arc has the exact same blueprint: Luffy gets lost, princess cries, ticking time-bomb cage shrinks, Luffy punches big guy really hard, banquet.",
-          "Pell tanked a city-level bomb to the face and walked it off, permanently erasing any emotional weight from every 'sacrifice' scene for the rest of the series.",
-          "Half of Wano's runtime was sumo wrestlers clapping and Beast Pirates grunting while Luffy ran through hallways like a Scooby-Doo chase.",
-          "You could watch the entire Breaking Bad series, Better Call Saul, and Lord of the Rings extended editions twice in the time it takes Luffy to finish fighting Katakuri."
-        ],
-        crimes: [
-          {
-            head: "Zero Stakes & Fake-Out Deaths:",
-            body: " A character gets vaporized by a literal nuclear bomb at point-blank range, cries dramatically, and shows up 15 chapters later with a single bandage on their forehead."
-          },
-          {
-            head: "The Dressrosa Staircase Marathon:",
-            body: " 118 episodes to cover a single afternoon. Luffy spent four months running up one flight of stairs while side characters took turns yelling his name."
-          },
-          {
-            head: "1998 Dragon Ball Z Sound Effects:",
-            body: " Multi-million-dollar modern animation ruined by the exact same recycled laser and punch audio files from the Clinton administration."
-          },
-          {
-            head: "\"THAT Man in THAT Place\":",
-            body: " 27 years of mystery box writing where characters speak exclusively in silhouettes and vague pronouns so Oda never has to commit to an answer."
-          },
-          {
-            head: "Stockholm Syndrome Pacing:",
-            body: " Fans bragging that a series 'gets peak' after 400 hours isn't a flex—it's a hostage situation."
-          }
-        ]
-      },
-      es: {
-        toggleBtn: "English 🇺🇸",
-        tag: "Archivo Oficial de Haters",
-        title: "La Terminal del Slander a One Piece",
-        subtitle: "\"Confía bro, se pone bueno por el episodio 640 cuando terminan de subir las escaleras.\"",
-        sec1Title: "1. Generador de Factos en Vivo",
-        nextBtn: "Generar Más Slander",
-        sec2Title: "2. Calculadora de Tiempo Desperdiciado",
-        calcDesc: "Ingresa cuántos episodios soportaste para ver qué viste realmente:",
-        calcBtn: "Calcular el Daño",
-        stat1: "Horas Totales Perdidas",
-        stat2: "Intros, Resúmenes y Títulos",
-        stat3: "Personajes Mirándose y Sudando",
-        stat4: "Avance Real de la Trama",
-        sec3Title: "3. La Acusación (Crímenes Principales)",
-        slanders: [
-          "Toei Animation adaptó medio capítulo del manga en 24 minutos poniendo 14 planos de aldeanos random jadeando y 6 minutos del flashback de Rebecca por vez número 48.",
-          "Los fans de One Piece te miran a los ojos y dicen 'saltarse Skypiea es un crimen' cuando literalmente no pasa nada hasta que suena la campana 40 episodios después.",
-          "Cada arco post-timeskip tiene exactamente la misma plantilla: Luffy se pierde, una princesa llora, una jaula mortal se encoge, Luffy golpea muy fuerte al malo, banquete.",
-          "Pell recibió una bomba capaz de destruir una ciudad en toda la cara y salió caminando, borrando para siempre cualquier peso emocional de cada 'sacrificio' en la serie.",
-          "La mitad de Wano fueron luchadores de sumo aplaudiendo y Piratas Bestia gruñendo mientras Luffy corría por pasillos como en una persecución de Scooby-Doo.",
-          "Podrías ver todo Breaking Bad, Better Call Saul y las versiones extendidas de El Señor de los Anillos dos veces en lo que tarda Luffy en terminar de pelear contra Katakuri."
-        ],
-        crimes: [
-          {
-            head: "Cero Consecuencias y Muertes Falsas:",
-            body: " Un personaje es vaporizado por una bomba nuclear a quemarropa, todos lloran dramáticamente y aparece 15 capítulos después con una sola curita en la frente."
-          },
-          {
-            head: "El Maratón de las Escaleras de Dressrosa:",
-            body: " 118 episodios para cubrir una sola tarde. Luffy pasó cuatro meses subiendo un tramo de escaleras mientras personajes secundarios se turnaban para gritar su nombre."
-          },
-          {
-            head: "Efectos de Sonido de Dragon Ball Z de 1998:",
-            body: " Animación moderna multimillonaria arruinada por exactamente los mismos archivos reciclados de láseres y golpes de hace casi 30 años."
-          },
-          {
-            head: "\"ESE Hombre en ESE Lugar\":",
-            body: " 27 años de puro humo donde los personajes hablan exclusivamente con siluetas y pronombres vagos para que Oda nunca tenga que dar una respuesta concreta."
-          },
-          {
-            head: "Ritmo de Síndrome de Estocolmo:",
-            body: " Que los fans presuman que una serie 'se vuelve obra maestra' después de 400 horas no es un logro, es un secuestro."
-          }
-        ]
-      }
-    };
-
-    let currentLang = "en";
-    let slanderIdx = 0;
-
-    function renderLanguage() {
-      const t = content[currentLang];
-      document.documentElement.lang = currentLang;
-      document.getElementById("lang-toggle").textContent = t.toggleBtn;
-      document.getElementById("ui-tag").textContent = t.tag;
-      document.getElementById("ui-title").textContent = t.title;
-      document.getElementById("ui-subtitle").textContent = t.subtitle;
-      document.getElementById("ui-sec1-title").textContent = t.sec1Title;
-      document.getElementById("next-slander").textContent = t.nextBtn;
-      document.getElementById("ui-sec2-title").textContent = t.sec2Title;
-      document.getElementById("ui-calc-desc").textContent = t.calcDesc;
-      document.getElementById("calc-btn").textContent = t.calcBtn;
-      document.getElementById("ui-stat1").textContent = t.stat1;
-      document.getElementById("ui-stat2").textContent = t.stat2;
-      document.getElementById("ui-stat3").textContent = t.stat3;
-      document.getElementById("ui-stat4").textContent = t.stat4;
-      document.getElementById("ui-sec3-title").textContent = t.sec3Title;
-
-      document.getElementById("slander-display").textContent = t.slanders[slanderIdx % t.slanders.length];
-
-      const listEl = document.getElementById("crimes-list");
-      listEl.innerHTML = "";
-      t.crimes.forEach((crime) => {
-        const li = document.createElement("li");
-        const strong = document.createElement("strong");
-        strong.textContent = crime.head;
-        li.appendChild(strong);
-        li.appendChild(document.createTextNode(crime.body));
-        listEl.appendChild(li);
-      });
-    }
-
-    function updateCalc() {
-      const eps = Math.max(1, Number(document.getElementById("ep-input").value) || 0);
-      const totalHours = Math.round((eps * 24) / 60);
-      document.getElementById("hours-wasted").textContent = `${totalHours} hrs`;
-      document.getElementById("recap-hours").textContent = `${Math.round(totalHours * 0.3)} hrs`;
-      document.getElementById("stare-hours").textContent = `${Math.round(totalHours * 0.4)} hrs`;
-      document.getElementById("actual-plot").textContent = `${Math.round(totalHours * 0.1)} hrs`;
-    }
-
-    document.getElementById("lang-toggle").addEventListener("click", () => {
-      currentLang = currentLang === "en" ? "es" : "en";
-      renderLanguage();
-    });
-
-    document.getElementById("next-slander").addEventListener("click", () => {
-      slanderIdx = (slanderIdx + 1) % content[currentLang].slanders.length;
-      document.getElementById("slander-display").textContent = content[currentLang].slanders[slanderIdx];
-    });
-
-    document.getElementById("calc-btn").addEventListener("click", updateCalc);
-
-    // Initialize page text on load
-    renderLanguage();
-  </script>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="fox" viewBox="0 0 64 64"><path d="M8 6l15 12h18L56 6l3 26c0 16-11 26-27 26S5 48 5 32z" fill="#e2552b"/><path d="M11 12l9 7-8 8zM53 12l-9 7 8 8z" fill="#f6b9a2"/><path d="M5 35q16 3 27 23Q9 56 5 35zM59 35q-16 3-27 23 23-2 27-23z" fill="#fff"/><circle cx="22" cy="32" r="3" fill="#1f1f1f"/><circle cx="42" cy="32" r="3" fill="#1f1f1f"/><ellipse cx="32" cy="50" rx="3.5" ry="2.6" fill="#1f1f1f"/></symbol></svg>
+<div class="app">
+<aside class="sb" id="sb">
+<div>
+<div class="brand"><div class="logo">GE</div><div><h2>Gabriel Enterprise</h2><p id="tag"></p></div></div>
+<div class="lbl" id="l-cat"></div>
+<nav class="nav" id="nav">
+<button class="nb on" data-c="All"><span data-n="All"></span><span class="cnt" id="c-All"></span></button>
+<button class="nb" data-c="Stocks"><span data-n="Stocks"></span><span class="cnt" id="c-Stocks"></span></button>
+<button class="nb" data-c="Crypto"><span data-n="Crypto"></span><span class="cnt" id="c-Crypto"></span></button>
+<button class="nb" data-c="Macro"><span data-n="Macro"></span><span class="cnt" id="c-Macro"></span></button>
+</nav>
+<div class="lbl" id="l-tools"></div>
+<nav class="nav"><button class="nb" id="foxbtn"><span style="display:flex;gap:8px;align-items:center"><svg class="fx s"><use href="#fox"/></svg><span id="foxlbl"></span></span></button><button class="nb" id="calbtn"><span id="callbl"></span></button><button class="nb" id="toolbtn"><span id="toollbl"></span></button><button class="nb" id="simbtn"><span id="simlbl"></span></button></nav>
+</div>
+<div class="foot">
+<button class="gb" id="theme"></button>
+<button class="gb" id="lang"></button>
+</div>
+</aside>
+<main class="main">
+<div class="bar"><strong>Gabriel Enterprise</strong><button class="gb" style="width:auto" id="menu">&#9776;</button></div>
+<div class="tick" id="tick"></div>
+<section id="v-news">
+<div class="sh"><h1 id="ft"></h1><input type="text" id="q" style="min-width:240px"></div>
+<div class="grid" id="grid"></div>
+<section class="panel"><h2 id="gt"></h2><div class="gl" id="gl"></div></section>
+<section class="panel"><h2 id="nt"></h2><p class="mu" id="nd" style="margin-top:0;font-size:.9rem"></p>
+<div class="nr"><input type="text" id="na"><textarea id="nx" rows="2"></textarea><button class="pr" id="ns"></button></div>
+<div id="nl"></div></section>
+</section>
+<section id="v-cal" class="hid"><div class="panel"><h2 id="ct"></h2><div id="cl"></div></div></section>
+<section id="v-tool" class="hid"><div class="panel"><h2 id="tt"></h2><div class="gl" id="tg"></div></div></section>
+<section id="v-sim" class="hid"><div class="panel"><h2 id="st"></h2><div id="sg"></div></div></section>
+<section id="v-fox" class="hid">
+<div class="panel">
+<div class="fh"><svg class="fx l"><use href="#fox"/></svg><div><h1 id="xt"></h1><p id="xs"></p></div></div>
+<div class="chat" id="chat"></div>
+<div class="chips" id="chips"></div>
+<div class="ir"><input type="text" id="fi"><button class="pr" id="fs"></button></div>
+<p class="fn" id="fn"></p>
+</div>
+</section>
+<p class="fn" id="snap"></p>
+</main>
+</div>
+<script>
+const T={
+en:{tag:"Markets & trading, in plain English",cal:"Economic calendar",sim:"Portfolio simulator",st:"Practice portfolio ($10,000 virtual)",cash:"Cash",total:"Total",day:"Day",buy:"Buy",sell:"Sell",nextd:"Next simulated day",reset:"Reset",simnote:"Practice money only. Prices move randomly each simulated day, so this is not a prediction.",tool:"Calculators",ct:"Economic calendar: key dates",tt:"Trading calculators",inn:"in ",dys:" days",dy:" day",tod:"Today",past:"Done",c1:"Compound interest",f1:["Initial $","Monthly deposit $","Annual return %","Years"],dep:"deposited",c2:"Profit / loss",f2:["Buy price $","Sell price $","Shares"],c3:"Position size",f3:["Account $","Risk per trade %","Entry $","Stop-loss $"],sh:"shares",lc:"Categories",lt:"Tools",nm:{All:"All updates",Stocks:"Stocks",Crypto:"Crypto",Macro:"Central banks & macro"},fox:"Ask Fox",dark:"🌙 Dark mode",light:"☀️ Light mode",lang:"Español 🇪🇸",ft:"Today’s market briefing",ph:"Search headlines or keywords…",none:"No matching updates found.",gt:"Plain-English trading decoder",nt:"Market notes & watchlist",nd:"Save your own market reminders in this browser.",np:"Your name (e.g., Gabriel)",nxp:"Write a trading note or reminder…",sv:"Save note",xt:"Fox, your markets guide",xs:"Quick answers on rates, ETFs, Bitcoin and more.",fp:"Ask Fox a question…",sd:"Ask",hi:"Hi, I’m Fox! Ask me about rates, indexes, ETFs, Bitcoin, P/E, inflation or gold.",fb:"Hmm, I’m not sure about that one. Try asking about rates, indexes, ETFs, Bitcoin, P/E, inflation, gold or basis points.",chips:["What is a rate hike?","What is the S&P 500?","Why is Bitcoin so volatile?","What does P/E mean?"],fn:"Fox gives general education only, not financial advice.",snap:"Figures are a snapshot from Dec 1–7, 2026 (index levels from the Dec 3 close; news through Dec 4) and are not live. Sources: AP/Xinhua, Reuters, Dow Jones, CME FedWatch, FXStreet, Bloomberg Law. Educational only, not financial advice.",desk:"Gabriel Enterprise Desk",dn:"Watch the Dec 9 Fed decision and the Dec 10 US CPI report for sudden dollar, gold and crypto moves.",
+ tk:[["S&P 500","7,405.98","+0.06%","up","Close, Dec 3"],["Dow Jones","51,156.87","−0.20%","down","Close, Dec 3"],["Nasdaq Comp.","24,773.02","+0.34%","up","Close, Dec 3"],["Bitcoin","<$42K","Nov −23%","down","Low on Dec 5"],["Brent crude","$91.63","−1.4%","down","Settle, Dec 4"],["US 10-yr yield","5.06%","−1.2 bp","neutral","Dec 4"],["US payrolls","−6,000","vs +90K exp.","down","Nov report"],["Gold (XAU)","$3,652","+0.28%","up","Close, Dec 3"],["Fed, Dec 9","+25 bps","Hike expected","neutral","To 4.00%–4.25%"]],
+ a:[{c:"Stocks",d:"Dec 4, 2026",t:"Nvidia drags Wall Street lower as tech sheds 3.8%",s:"Wall Street ended sharply lower on Friday after a report that Nvidia is delaying its quarterly filing; S&P 500 tech stocks fell 3.8%. For the week the S&P 500 and Dow were about flat and the Nasdaq gained 0.2%.",k:"What it means for you: one giant stock can sway whole indexes. Check how concentrated your funds are in a few big tech names."},
+{c:"Macro",d:"Dec 4, 2026",t:"US payrolls unexpectedly fall by 6,000 in November",s:"The government reported 6,000 fewer jobs, against forecasts of a 90,000 gain, which raises doubts about more Fed hikes in 2027. Consumer sentiment, however, improved in December.",k:"What it means for you: weak jobs data can ease rate-hike fears, but it also hints at slower growth."},
+{c:"Macro",d:"Dec 4, 2026",t:"Brent falls 1.4% to $91.63 as supply worries ease",s:"Crude settled lower as US inventories rose and the jobs miss raised fuel-demand worries, even with tanker attacks near the Strait of Hormuz still in the headlines.",k:"What it means for you: oil feeds fuel prices and inflation expectations, which shape what central banks do next."},
+{c:"Macro",d:"Dec 4, 2026",t:"10-year Treasury yield eases to about 5.06%",s:"The US 10-year yield slipped 1.2 bps to 5.063%, while the German Bund fell to 3.240% and the UK gilt to 5.205%, as stock and crypto jitters lifted demand for bonds.",k:"What it means for you: yields above 5% make loans costly and compete with stocks for investors’ money."},
+{c:"Stocks",d:"Dec 3, 2026",t:"Wall Street ends mixed as the S&P 500 holds near 7,400",s:"The S&P 500 added 0.06% to 7,405.98 and the Nasdaq Composite gained 0.34% to 24,773.02, while the Dow slipped 0.20% to 51,156.87. The S&P 500 is up about 8% in 2026.",k:"What it means for you: a flat day for an index can hide big moves in single sectors. Broad funds smooth that out."},
+ {c:"Stocks",d:"Dec 2, 2026",t:"S&P 500 valuation drops to about 17x earnings, lowest since 2023",s:"Stocks steadied as the S&P 500 climbed 0.81% to 7,404.20. Reuters notes the index trades near 17 times expected earnings as investors doubt AI-driven profit growth can last.",k:"What it means for you: a lower P/E means stocks are cheaper relative to profits, but only if earnings forecasts hold."},
+ {c:"Crypto",d:"Dec 5, 2026",t:"Bitcoin tumbles below $42,000 on AI-driven encryption fears",s:"Bitcoin slid under $42,000 as worries grew that advances in AI and quantum computing could threaten the cryptography behind it, after a 23% drop in November.",k:"What it means for you: security headlines can move crypto sharply, even on weekends. Only risk money you can afford to see swing."},
+ {c:"Crypto",d:"Dec 1, 2026",t:"US spot Bitcoin ETFs log about $6.2B of outflows in November",s:"Bitcoin funds saw roughly $6.20 billion leave in November as rate-hike bets and Middle East tensions weighed on risk appetite.",k:"What it means for you: ETF flows show what big institutions are doing. Sustained outflows can add selling pressure."},
+ {c:"Macro",d:"Dec 7, 2026",t:"Fed expected to raise rates by 25 bps on Dec 9",s:"CME FedWatch showed about 89% odds of a quarter-point hike (11% for 50 bps), which would lift the target range to 4.00%–4.25%. The new rate projections and US November CPI (Dec 10) come next.",k:"What it means for you: higher rates raise borrowing costs and usually support the dollar, while pressuring stocks, gold and crypto."},
+ {c:"Macro",d:"Dec 7, 2026",t:"Central-bank week: RBA, Bank of Canada, then Bank of England",s:"The RBA decides on Dec 8 (a hold at 4.85% is expected), the Bank of Canada on Dec 9 and the Bank of England on Dec 17. Gold sat near $3,650 after a third straight monthly loss.",k:"What it means for you: central banks move at different speeds, which shifts exchange rates. Check them before sending money abroad."}],
+ g:[["Rate hike","The central bank raises its policy rate to cool inflation, making loans costlier and savings more rewarding."],["P/E ratio","Share price divided by yearly profit per share. It shows how much investors pay per $1 of earnings."],["Spot ETF","A fund that holds the real asset, such as Bitcoin, and trades like a stock."],["Basis point (bps)","One hundredth of a percentage point. A 25 bps hike equals 0.25%."]]},
+es:{tag:"Mercados y trading en lenguaje claro",cal:"Calendario económico",sim:"Simulador de portafolio",st:"Portafolio de práctica ($10,000 virtuales)",cash:"Efectivo",total:"Total",day:"Día",buy:"Comprar",sell:"Vender",nextd:"Siguiente día simulado",reset:"Reiniciar",simnote:"Solo dinero de práctica. Los precios se mueven al azar cada día simulado, así que no es una predicción.",tool:"Calculadoras",ct:"Calendario económico: fechas clave",tt:"Calculadoras de trading",inn:"en ",dys:" días",dy:" día",tod:"Hoy",past:"Listo",c1:"Interés compuesto",f1:["Inicial $","Aporte mensual $","Rendimiento anual %","Años"],dep:"aportado",c2:"Ganancia / pérdida",f2:["Precio de compra $","Precio de venta $","Acciones"],c3:"Tamaño de posición",f3:["Cuenta $","Riesgo por operación %","Entrada $","Stop-loss $"],sh:"acciones",lc:"Categorías",lt:"Herramientas",nm:{All:"Todas las noticias",Stocks:"Acciones",Crypto:"Cripto",Macro:"Bancos centrales y macro"},fox:"Pregunta al Zorro",dark:"🌙 Modo oscuro",light:"☀️ Modo claro",lang:"English 🇺🇸",ft:"Resumen de mercados de hoy",ph:"Buscar titulares o palabras clave…",none:"No se encontraron noticias.",gt:"Diccionario de trading en lenguaje claro",nt:"Notas y lista de seguimiento",nd:"Guarda tus recordatorios del mercado en este navegador.",np:"Tu nombre (ej.: Gabriel)",nxp:"Escribe una nota o recordatorio…",sv:"Guardar nota",xt:"Zorro, tu guía de mercados",xs:"Respuestas rápidas sobre tasas, ETF, Bitcoin y más.",fp:"Hazle una pregunta al Zorro…",sd:"Preguntar",hi:"¡Hola, soy Zorro! Pregúntame sobre tasas, índices, ETF, Bitcoin, P/E, inflación u oro.",fb:"Mmm, de eso no estoy seguro. Prueba con tasas, índices, ETF, Bitcoin, P/E, inflación, oro o puntos básicos.",chips:["¿Qué es una alza de tasas?","¿Qué es el S&P 500?","¿Por qué Bitcoin es tan volátil?","¿Qué significa P/E?"],fn:"El Zorro ofrece solo educación general, no asesoría financiera.",snap:"Las cifras son una captura del 1 al 7 de dic de 2026 (niveles de índices al cierre del 3 de dic; noticias hasta el 4 de dic) y no están en vivo. Fuentes: AP/Xinhua, Reuters, Dow Jones, CME FedWatch, FXStreet, Bloomberg Law. Solo educativo, no es asesoría financiera.",desk:"Mesa de Gabriel Enterprise",dn:"Atento a la decisión de la Fed del 9 dic y al IPC de EE. UU. del 10 dic: pueden mover el dólar, el oro y las cripto.",
+ tk:[["S&P 500","7,405.98","+0.06%","up","Cierre 3 dic"],["Dow Jones","51,156.87","−0.20%","down","Cierre 3 dic"],["Nasdaq Comp.","24,773.02","+0.34%","up","Cierre 3 dic"],["Bitcoin","<$42K","Nov −23%","down","Mínimo del 5 dic"],["Petróleo Brent","$91.63","−1.4%","down","Cierre 4 dic"],["Bono EE. UU. 10a","5.06%","−1.2 pb","neutral","4 dic"],["Empleo EE. UU.","−6,000","vs +90K esp.","down","Informe de nov"],["Oro (XAU)","$3,652","+0.28%","up","Cierre 3 dic"],["Fed, 9 dic","+25 pb","Alza esperada","neutral","A 4.00%–4.25%"]],
+ a:[{c:"Stocks",d:"4 Dic 2026",t:"Nvidia arrastra a Wall Street a la baja y la tecnología cae 3.8%",s:"Wall Street cerró con fuertes pérdidas el viernes tras un reporte de que Nvidia retrasa su informe trimestral; las acciones tecnológicas del S&P 500 cayeron 3.8%. En la semana, el S&P 500 y el Dow quedaron casi planos y el Nasdaq subió 0.2%.",k:"Qué significa para ti: una sola acción gigante puede mover índices enteros. Revisa cuánto de tus fondos depende de pocas tecnológicas."},
+{c:"Macro",d:"4 Dic 2026",t:"El empleo en EE. UU. cae inesperadamente en 6,000 puestos en noviembre",s:"El gobierno reportó 6,000 empleos menos frente a un aumento previsto de 90,000, lo que genera dudas sobre más alzas de la Fed en 2027. Aun así, la confianza del consumidor mejoró en diciembre.",k:"Qué significa para ti: un empleo débil puede calmar el temor a más alzas de tasas, pero también sugiere menor crecimiento."},
+{c:"Macro",d:"4 Dic 2026",t:"El Brent cae 1.4% a $91.63 por menos temor de suministro",s:"El crudo cerró a la baja por mayores inventarios en EE. UU. y por temor a menor demanda de combustible tras el dato de empleo, aunque los ataques a petroleros cerca de Ormuz siguen en los titulares.",k:"Qué significa para ti: el petróleo influye en los combustibles y en las expectativas de inflación, que guían a los bancos centrales."},
+{c:"Macro",d:"4 Dic 2026",t:"El bono del Tesoro a 10 años baja a cerca de 5.06%",s:"El rendimiento a 10 años bajó 1.2 pb a 5.063%, mientras el Bund alemán cayó a 3.240% y el gilt británico a 5.205%, ante el nerviosismo en acciones y cripto.",k:"Qué significa para ti: rendimientos sobre 5% encarecen los créditos y compiten con las acciones por el dinero de los inversionistas."},
+{c:"Stocks",d:"3 Dic 2026",t:"Wall Street cierra mixto y el S&P 500 se mantiene cerca de 7,400",s:"El S&P 500 subió 0.06% a 7,405.98 y el Nasdaq Composite ganó 0.34% a 24,773.02, mientras el Dow cedió 0.20% a 51,156.87. El S&P 500 acumula cerca de 8% en 2026.",k:"Qué significa para ti: un día plano en un índice puede esconder grandes movimientos por sector. Los fondos amplios suavizan eso."},
+ {c:"Stocks",d:"2 Dic 2026",t:"La valoración del S&P 500 baja a unas 17 veces beneficios, la menor desde 2023",s:"Las acciones se estabilizaron con el S&P 500 subiendo 0.81% a 7,404.20. Según Reuters, el índice cotiza cerca de 17 veces los beneficios esperados por dudas sobre el crecimiento de ganancias de la IA.",k:"Qué significa para ti: un P/E menor indica acciones más baratas frente a sus ganancias, pero solo si las proyecciones se cumplen."},
+ {c:"Crypto",d:"5 Dic 2026",t:"Bitcoin cae por debajo de $42,000 por temores de cifrado ligados a la IA",s:"Bitcoin bajó de $42,000 ante el temor de que avances en IA y computación cuántica amenacen su criptografía, tras caer 23% en noviembre.",k:"Qué significa para ti: las noticias de seguridad pueden mover las cripto con fuerza, incluso en fin de semana. Arriesga solo dinero que puedas ver oscilar."},
+ {c:"Crypto",d:"1 Dic 2026",t:"Los ETF spot de Bitcoin en EE. UU. registran unos $6,200M de salidas en noviembre",s:"Los fondos de Bitcoin vieron salir cerca de $6,200 millones en noviembre, con apuestas de alzas de tasas y tensión en Medio Oriente que frenaron el apetito por riesgo.",k:"Qué significa para ti: los flujos de ETF muestran lo que hacen los grandes inversionistas. Salidas sostenidas pueden sumar presión vendedora."},
+ {c:"Macro",d:"7 Dic 2026",t:"Se espera que la Fed suba las tasas 25 pb el 9 de diciembre",s:"CME FedWatch mostraba cerca de 89% de probabilidad de un alza de un cuarto de punto (11% para 50 pb), lo que llevaría el rango a 4.00%–4.25%. Siguen las nuevas proyecciones de tasas y el IPC de noviembre (10 dic).",k:"Qué significa para ti: tasas más altas encarecen el crédito y suelen fortalecer al dólar, presionando acciones, oro y cripto."},
+ {c:"Macro",d:"7 Dic 2026",t:"Semana de bancos centrales: RBA, Banco de Canadá y luego Banco de Inglaterra",s:"El RBA decide el 8 dic (se espera mantener 4.85%), el Banco de Canadá el 9 dic y el Banco de Inglaterra el 17 dic. El oro rondó $3,650 tras su tercera caída mensual seguida.",k:"Qué significa para ti: los bancos centrales avanzan a ritmos distintos y eso mueve los tipos de cambio. Revísalos antes de enviar dinero al exterior."}],
+ g:[["Alza de tasas","El banco central sube su tasa de referencia para frenar la inflación: los créditos se encarecen y el ahorro rinde más."],["Ratio P/E","Precio de la acción dividido entre la ganancia anual por acción. Muestra cuánto se paga por cada $1 de beneficio."],["ETF spot","Fondo que posee el activo real, como Bitcoin, y se negocia como una acción."],["Punto básico (pb)","Una centésima de punto porcentual. Un alza de 25 pb equivale a 0.25%."]]}};
+const QA=[
+{k:["rate","tasa","fed","hike","alza","interest","interés","interes"],en:"When the Fed hikes its policy rate, borrowing gets pricier and saving pays more. That usually lifts the dollar and can pressure stocks, gold and crypto, because safer yields become more attractive.",es:"Cuando la Fed sube su tasa, endeudarse sale más caro y ahorrar rinde más. Suele fortalecer al dólar y puede presionar acciones, oro y cripto, porque las alternativas seguras se vuelven más atractivas."},
+{k:["s&p","dow","nasdaq","index","índice","indice"],en:"An index tracks a basket of stocks: the S&P 500 covers 500 large US companies, the Dow 30 blue chips, and the Nasdaq Composite thousands of mostly tech-heavy listings. Their moves are a quick read on market mood.",es:"Un índice sigue una canasta de acciones: el S&P 500 reúne 500 grandes empresas de EE. UU., el Dow 30 empresas líderes y el Nasdaq Composite miles de compañías, con mucho peso tecnológico. Sus movimientos reflejan el ánimo del mercado."},
+{k:["etf","fund","fondo"],en:"An ETF is a fund that trades like a stock and holds many assets at once. Spot Bitcoin ETFs hold real Bitcoin, so inflows and outflows show how institutions feel about it.",es:"Un ETF es un fondo que se negocia como una acción y agrupa muchos activos. Los ETF spot de Bitcoin tienen Bitcoin real, así que sus entradas y salidas muestran el ánimo institucional."},
+{k:["bitcoin","btc","crypto","cripto"],en:"Bitcoin swings hard because it trades 24/7, reacts to rates, ETF flows and security headlines, and has no earnings to anchor its price. Only risk money you can afford to see drop sharply.",es:"Bitcoin oscila mucho porque opera 24/7, reacciona a tasas, flujos de ETF y noticias de seguridad, y no tiene ganancias que anclen su precio. Arriesga solo dinero que puedas ver caer con fuerza."},
+{k:["p/e","pe ratio","price-to-earnings","precio/beneficio","valuation","valoración","valoracion"],en:"P/E is a stock’s price divided by its yearly profit per share. About 17x for the S&P 500 means investors pay roughly $17 for each $1 of expected profit.",es:"El P/E es el precio de una acción dividido entre su ganancia anual por acción. Unas 17 veces para el S&P 500 significa que se pagan unos $17 por cada $1 de beneficio esperado."},
+{k:["diversif","portfolio","cartera","portafolio"],en:"Diversifying means spreading money across assets, sectors and countries so one bad bet can’t sink everything. Broad, low-cost funds are a common way to do it.",es:"Diversificar es repartir tu dinero entre activos, sectores y países para que una mala apuesta no lo hunda todo. Los fondos amplios y de bajo costo son una forma común de hacerlo."},
+{k:["inflation","cpi","inflación","inflacion","ipc"],en:"CPI measures how fast consumer prices rise. A hot reading makes rate hikes more likely. The US November CPI report is due on Dec 10.",es:"El IPC mide qué tan rápido suben los precios al consumidor. Una lectura alta vuelve más probables las alzas de tasas. El IPC de noviembre de EE. UU. sale el 10 de diciembre."},
+{k:["gold","oro","xau"],en:"Gold is a classic safe haven, but it pays no interest, so rising rates and a strong dollar often weigh on it, as in its recent monthly losses.",es:"El oro es un refugio clásico, pero no paga intereses, así que tasas al alza y un dólar fuerte suelen presionarlo, como en sus recientes caídas mensuales."},
+{k:["bps","basis","punto","puntos básicos","pb"],en:"One basis point is 0.01%. A 25 bps hike raises rates by 0.25 percentage points.",es:"Un punto básico es 0.01%. Un alza de 25 pb sube las tasas 0.25 puntos porcentuales."},
+{k:["dollar","dólar","dolar","currency","divisa","exchange","cambio"],en:"Currencies move with interest-rate gaps: when the US raises rates faster than others, the dollar tends to strengthen, making imports and foreign travel costlier for people paid in local currency.",es:"Las divisas se mueven con las diferencias de tasas: si EE. UU. sube tasas más rápido que otros, el dólar tiende a fortalecerse y encarece importaciones y viajes para quien gana en moneda local."},
+{k:["start","begin","empez","comenz","invertir","invest"],en:"Start with a clear goal and time horizon, build an emergency fund, and consider low-cost diversified funds before single stocks or crypto. This is general education, not financial advice.",es:"Empieza con una meta y un plazo claros, arma un fondo de emergencia y considera fondos diversificados de bajo costo antes de acciones sueltas o cripto. Es educación general, no asesoría financiera."}];
+const $=i=>document.getElementById(i);
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const FOX_API=""; // Pega aquí la URL de tu Worker (ver SERVER.md)
+let lang="en",cat="All",mem=null,S=null,busy=0,hist=[],LIVE=null;
+try{window.claude&&claude.use("sample").then(s=>{S=s}).catch(()=>{})}catch(e){}
+const t=()=>T[lang];
+function applyTheme(m){document.documentElement.setAttribute("data-theme",m);try{localStorage.setItem("ge_theme",m)}catch(e){}$("theme").textContent=m==="dark"?t().light:t().dark}
+function theme(){let m=null;try{m=localStorage.getItem("ge_theme")}catch(e){}if(m!=="dark"&&m!=="light")m=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";return m}
+function view(v){["news","fox","cal","tool","sim"].forEach(n=>$("v-"+n).classList.toggle("hid",v!==n));$("sb").classList.remove("open")}
+function say(x,me){const m=el("div","msg "+(me?"me":"bot"));if(!me)m.innerHTML='<svg class="fx s"><use href="#fox"/></svg>';const sp=el("span",0,x);m.append(sp);$("chat").append(m);$("chat").scrollTop=1e6;return sp}
+const CAL=[["2026-12-08","RBA decision (hold at 4.85% expected)","Decisión del RBA (se espera mantener 4.85%)"],["2026-12-09","Fed decision + rate projections (25 bps hike expected)","Decisión de la Fed + proyecciones (alza de 25 pb esperada)"],["2026-12-09","Bank of Canada decision","Decisión del Banco de Canadá"],["2026-12-09","China CPI & PPI (Nov)","IPC e IPP de China (nov)"],["2026-12-10","US CPI (Nov)","IPC de EE. UU. (nov)"],["2026-12-11","UK GDP (Oct)","PIB de Reino Unido (oct)"],["2026-12-17","Bank of England decision","Decisión del Banco de Inglaterra"]];
+function calendar(){const x=t(),c=$("cl");c.replaceChildren();CAL.forEach(r=>{const n=Math.round((new Date(r[0])-new Date(new Date().toDateString()))/864e5),b=el("div","note");b.append(el("div","nh",r[0]+" · "+(n<0?x.past:n===0?x.tod:x.inn+n+(n===1?x.dy:x.dys))),el("div",0,lang==="es"?r[2]:r[1]));c.append(b)})}
+function calcs(){const x=t(),g=$("tg");g.replaceChildren();const f$=(n,d)=>n.toLocaleString(undefined,{maximumFractionDigits:d});
+const mk=(title,fields,fn)=>{const b=el("div","term"),out=el("p","take","—");b.append(el("b",0,title));const ins=fields.map(f=>{const i=el("input");i.type="number";i.placeholder=f;i.setAttribute("aria-label",f);i.style.cssText="width:100%;margin:4px 0";i.oninput=()=>{const v=ins.map(z=>parseFloat(z.value));out.textContent=v.some(isNaN)?"—":fn(v)};b.append(i);return i});b.append(out);g.append(b)};
+mk(x.c1,x.f1,v=>{const[p,m,r,y]=v,i=r/1200,n=y*12,k=Math.pow(1+i,n);return "$"+f$(i?p*k+m*((k-1)/i):p+m*n,0)+" ("+x.dep+" $"+f$(p+m*n,0)+")"});
+mk(x.c2,x.f2,v=>{const[b,s,q]=v,pl=(s-b)*q;return (pl>=0?"+":"−")+"$"+f$(Math.abs(pl),2)+" ("+((s/b-1)*100).toFixed(2)+"%)"});
+mk(x.c3,x.f3,v=>{const[a,r,e,s]=v,q=(a*r/100)/Math.abs(e-s);return isFinite(q)?Math.floor(q)+" "+x.sh:"—"})}
+const AS=[["spx","S&P 500",7405.98,.01],["ndx","Nasdaq Comp.",24773.02,.013],["dow","Dow Jones",51156.87,.009],["btc","Bitcoin",42000,.04],["gold","Gold / Oro",3652,.008],["oil","Brent",91.63,.02]];
+let SIM=null;
+function simSave(){try{localStorage.setItem("ge_sim",JSON.stringify(SIM))}catch(e){}}
+function sim(){if(!SIM){try{SIM=JSON.parse(localStorage.getItem("ge_sim"))}catch(e){}if(!SIM||!SIM.p)SIM={cash:1e4,day:0,p:Object.fromEntries(AS.map(a=>[a[0],a[0]==="btc"&&LIVE?LIVE.p:a[2]])),h:{}}}
+const x=t(),root=$("sg"),f=(n,d)=>n.toLocaleString(undefined,{maximumFractionDigits:d==null?2:d}),sg=n=>(n>=0?"+":"−")+Math.abs(n).toFixed(2)+"%";root.replaceChildren();
+let hv=0;AS.forEach(a=>{const h=SIM.h[a[0]];if(h)hv+=h.u*SIM.p[a[0]]});const tot=SIM.cash+hv;
+root.append(el("p","take",x.cash+" $"+f(SIM.cash)+" · "+x.total+" $"+f(tot)+" ("+sg((tot/1e4-1)*100)+") · "+x.day+" "+SIM.day));
+AS.forEach(a=>{const id=a[0],p=SIM.p[id],h=SIM.h[id]||{u:0,c:0},row=el("div","note");
+row.append(el("b",0,a[1]+" · $"+f(p)),el("div","nh",h.u?f(h.u,6)+" ≈ $"+f(h.u*p)+" ("+sg((p*h.u/h.c-1)*100)+")":"—"));
+const i=el("input");i.type="number";i.min=0;i.placeholder="$";i.setAttribute("aria-label",a[1]);
+const go=s=>{const v=parseFloat(i.value);if(!(v>0))return;if(s>0){if(v>SIM.cash)return;SIM.cash-=v;SIM.h[id]={u:h.u+v/p,c:h.c+v}}else{const m=Math.min(v,h.u*p);if(m<=0)return;const u=m/p;SIM.cash+=m;SIM.h[id]={u:h.u-u,c:h.c*(1-u/h.u)};if(SIM.h[id].u<1e-9)delete SIM.h[id]}simSave();sim()};
+const bb=el("button","pr",x.buy),sb=el("button","gb",x.sell);sb.style.width="auto";bb.onclick=()=>go(1);sb.onclick=()=>go(-1);
+const r2=el("div","ir");r2.style.marginTop="6px";r2.append(i,bb,sb);row.append(r2);root.append(row)});
+const nd=el("button","pr",x.nextd),rs=el("button","gb",x.reset);rs.style.cssText="width:auto;margin-left:8px";
+nd.onclick=()=>{AS.forEach(a=>{SIM.p[a[0]]*=1+a[3]*(Math.random()+Math.random()+Math.random()-1.5)*1.6});SIM.day++;simSave();sim()};
+rs.onclick=()=>{SIM=null;try{localStorage.removeItem("ge_sim")}catch(e){}sim()};
+root.append(nd,rs,el("p","fn",x.simnote))}
+function loc(q){const s=q.toLowerCase();let b=null,bs=0;QA.forEach(e=>{const n=e.k.filter(k=>s.includes(k)).length;if(n>bs){bs=n;b=e}});return b?b[lang]:t().fb}
+const ctx=()=>t().tk.map(r=>r.join(" ")).join("; ")+"\n"+t().a.map(x=>x.d+": "+x.t+". "+x.s).join("\n");
+async function ask(q){q=q.trim();if(!q||busy)return;$("fi").value="";say(q,1);
+if(!S&&!FOX_API){setTimeout(()=>say(loc(q)),250);return}
+busy=1;const sp=say("…");let a="";
+const p="You are Fox, a friendly red fox guide on Gabriel Enterprise, a markets news page. Reply in "+(lang==="es"?"Spanish":"English")+" in 2-4 short plain-language sentences. Educational only: no personal advice and no buy/sell calls. Use the page data below when relevant, and say so if the question is not covered by it.\n\nPAGE DATA:\n"+ctx()+"\n\nCONVERSATION:\n"+hist.slice(-6).map(x=>x.r+": "+x.c).join("\n")+"\nUser: "+q+"\nFox:";
+try{if(S){const r=await S(p,{cache:false,modelTier:"quick",onText:({text})=>{sp.textContent=text;$("chat").scrollTop=1e6}});a=r.text||""}else{const r=await fetch(FOX_API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prompt:p})});a=(await r.json()).text||"";sp.textContent=a}}catch(e){if(e&&e.code==="not_granted")S=null}
+if(!a){a=loc(q);sp.textContent=a}
+hist.push({r:"User",c:q},{r:"Fox",c:a});busy=0}
+function fox(){hist=[];$("chat").replaceChildren();say(t().hi);$("chips").replaceChildren();t().chips.forEach(c=>{const b=el("button","chip",c);b.onclick=()=>ask(c);$("chips").append(b)})}
+function news(){const q=$("q").value.toLowerCase().trim(),g=$("grid");g.replaceChildren();
+const a=t().a.filter(x=>(cat==="All"||x.c===cat)&&(!q||(x.t+x.s+x.k).toLowerCase().includes(q)));
+if(!a.length){g.append(el("p","mu",t().none));return}
+a.forEach(x=>{const c=el("article","card"),d=el("div"),m=el("div","meta");m.append(el("span","pill",t().nm[x.c]),el("span","mu",x.d));d.append(m,el("h3",0,x.t),el("p",0,x.s));c.append(d,el("div","take",x.k));g.append(c)})}
+function ticker(){$("tick").replaceChildren();t().tk.map(r=>r[0]==="Bitcoin"&&LIVE?["Bitcoin","$"+LIVE.p.toLocaleString(),(LIVE.c>=0?"+":"−")+Math.abs(LIVE.c).toFixed(2)+"%",LIVE.c>=0?"up":"down","Live · 24h"]:r).forEach(r=>{const c=el("div","tc");c.append(el("div","tn",r[0]),el("div","tv "+r[3],r[1]),el("div","ts",r[2]+" · "+r[4]));$("tick").append(c)})}
+function gloss(){$("gl").replaceChildren();t().g.forEach(r=>{const b=el("div","term");b.append(el("b",0,r[0]),el("span",0,r[1]));$("gl").append(b)})}
+function notes(){let l=mem;if(!l){try{l=JSON.parse(localStorage.getItem("ge_notes"))}catch(e){}}if(!Array.isArray(l))l=[{a:t().desk,x:t().dn,d:"Dec 7, 2026"}];return l}
+function drawNotes(){$("nl").replaceChildren();notes().forEach(n=>{const d=el("div","note");d.append(el("div","nh",n.a+" • "+n.d),el("div",0,n.x));$("nl").append(d)})}
+function render(){const x=t();document.documentElement.lang=lang;
+$("tag").textContent=x.tag;$("l-cat").textContent=x.lc;$("l-tools").textContent=x.lt;$("foxlbl").textContent=x.fox;
+document.querySelectorAll("[data-n]").forEach(s=>s.textContent=x.nm[s.dataset.n]);
+["All","Stocks","Crypto","Macro"].forEach(k=>$("c-"+k).textContent=k==="All"?x.a.length:x.a.filter(a=>a.c===k).length);
+$("lang").textContent=x.lang;$("theme").textContent=document.documentElement.getAttribute("data-theme")==="dark"?x.light:x.dark;
+$("ft").textContent=x.ft;$("q").placeholder=x.ph;$("gt").textContent=x.gt;$("nt").textContent=x.nt;$("nd").textContent=x.nd;
+$("na").placeholder=x.np;$("nx").placeholder=x.nxp;$("ns").textContent=x.sv;
+$("xt").textContent=x.xt;$("xs").textContent=x.xs;$("fi").placeholder=x.fp;$("fs").textContent=x.sd;$("fn").textContent=x.fn;$("snap").textContent=x.snap;
+ticker();news();gloss();drawNotes();fox();calendar();calcs();sim();$("simlbl").textContent=x.sim;$("st").textContent=x.st;$("callbl").textContent=x.cal;$("toollbl").textContent=x.tool;$("ct").textContent=x.ct;$("tt").textContent=x.tt}
+document.querySelectorAll(".nb[data-c]").forEach(b=>b.onclick=()=>{document.querySelectorAll(".nb").forEach(n=>n.classList.remove("on"));b.classList.add("on");cat=b.dataset.c;view("news");news()});
+$("foxbtn").onclick=()=>{document.querySelectorAll(".nb").forEach(n=>n.classList.remove("on"));$("foxbtn").classList.add("on");view("fox");$("fi").focus()};
+[["calbtn","cal"],["toolbtn","tool"],["simbtn","sim"]].forEach(([b,v])=>$(b).onclick=()=>{document.querySelectorAll(".nb").forEach(n=>n.classList.remove("on"));$(b).classList.add("on");view(v)});
+$("q").oninput=news;
+$("lang").onclick=()=>{lang=lang==="en"?"es":"en";render()};
+$("theme").onclick=()=>applyTheme(document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark");
+$("menu").onclick=()=>$("sb").classList.toggle("open");
+$("fs").onclick=()=>ask($("fi").value);
+$("fi").onkeydown=e=>{if(e.key==="Enter")ask($("fi").value)};
+$("ns").onclick=()=>{const x=$("nx").value.trim();if(!x)return;const l=[{a:$("na").value.trim()||"Reader",x:x,d:new Date().toLocaleDateString()}].concat(notes());mem=l;try{localStorage.setItem("ge_notes",JSON.stringify(l))}catch(e){}$("nx").value="";drawNotes()};
+applyTheme(theme());render();
+fetch("https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=usd&include_24hr_change=true").then(r=>r.json()).then(d=>{LIVE={p:Math.round(d.bitcoin.usd),c:d.bitcoin.usd_24h_change};ticker()}).catch(()=>{});
+</script>
 </body>
 </html>
